@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>薪汁缸 · 问薪无愧带薪节奏操</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap"></noscript>
+<style>
+:root{
+  --paper:#FFF6E3; --ink:#1B1611; --red:#E8402A; --yellow:#FFC53D;
+  --green:#1E8A4C; --blue:#2E5FE8; --purple:#8A4FE8; --gold:#F2A93B;
+  --disp:'ZCOOL KuaiLe','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --body:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--body)}
+body{background-image:radial-gradient(rgba(27,22,17,.05) 1px,transparent 1px);background-size:22px 22px}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+
+/* ===== 跑马灯 ===== */
+.marquee{background:var(--ink);color:var(--yellow);overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--ink);font-family:var(--disp);font-size:15px;letter-spacing:2px}
+.marquee-track{display:inline-block;padding:8px 0;animation:mq 22s linear infinite}
+.marquee-track span{margin:0 18px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== 首页标题 ===== */
+.hero{position:relative;text-align:center;padding:44px 0 10px}
+.hero .badge{display:inline-block;background:var(--yellow);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:5px 16px;font-weight:900;font-size:14px;transform:rotate(-1.5deg);letter-spacing:3px}
+.hero h1{font-family:var(--disp);font-size:clamp(72px,14vw,138px);line-height:1.05;color:var(--red);text-shadow:5px 5px 0 var(--ink);margin:14px 0 4px;letter-spacing:6px}
+.hero .slogan{font-family:var(--disp);font-size:clamp(18px,3.4vw,26px);letter-spacing:4px;margin-top:8px}
+.hero .slogan b{color:var(--red)}
+.hero .sub{color:#6b6156;font-size:14px;margin-top:8px}
+.sticker{position:absolute;font-family:var(--disp);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:6px 12px;font-size:15px;background:#fff;letter-spacing:1px}
+.sticker.s1{left:4%;top:52px;transform:rotate(-8deg);background:var(--yellow)}
+.sticker.s2{right:4%;top:96px;transform:rotate(6deg);background:#fff;color:var(--red)}
+.sticker.s3{right:10%;top:210px;transform:rotate(-4deg);background:var(--green);color:#fff}
+@media(max-width:760px){.sticker{display:none}}
+
+/* ===== 面板 ===== */
+.panels{display:grid;grid-template-columns:1.08fr 1fr;gap:22px;margin:26px 0 8px}
+@media(max-width:820px){.panels{grid-template-columns:1fr}}
+.panel{background:#FFFDF6;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 20px 18px;position:relative}
+.panel.tilt-l{transform:rotate(-.35deg)}
+.panel.tilt-r{transform:rotate(.35deg)}
+.panel h2{font-family:var(--disp);font-size:21px;letter-spacing:2px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel h2 .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--red);color:#fff;border:2.5px solid var(--ink);border-radius:50%;font-size:15px;flex:none}
+.field{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.field label{width:96px;font-weight:700;font-size:14px;flex:none}
+.field input{flex:1;min-width:0;border:2.5px solid var(--ink);background:#fff;padding:8px 10px;font-size:16px;font-weight:900;border-radius:6px;outline:none}
+.field input:focus{box-shadow:3px 3px 0 var(--yellow)}
+.field .unit{font-size:13px;color:#6b6156;flex:none}
+.rate-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.rate-chip{border:2.5px solid var(--ink);background:#fff;padding:6px 12px;font-weight:900;font-size:13px;border-radius:8px;box-shadow:3px 3px 0 var(--ink)}
+.rate-chip small{display:block;font-weight:400;font-size:11px;color:#6b6156}
+.money-live{margin-top:12px;background:var(--ink);color:#fff;border-radius:10px;padding:12px 14px}
+.money-live .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:#cfc6ba}
+.money-live .row b{color:#fff}
+.money-live .big{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.money-live .big .lab{font-size:13px;color:var(--yellow);font-weight:700}
+.money-live .big .val{font-family:var(--disp);font-size:30px;color:#5CE08A;letter-spacing:1px}
+.money-live .status{font-size:12px;color:#cfc6ba;margin-top:4px}
+.coin{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5CE08A;margin-right:6px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+
+/* 音乐面板 */
+.seg{display:flex;border:2.5px solid var(--ink);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;padding:9px 6px;background:#fff;border:none;font-weight:900;font-size:14px}
+.seg button.on{background:var(--red);color:#fff}
+.upload-box{border:2.5px dashed var(--ink);border-radius:9px;padding:14px;text-align:center;background:#fff}
+.upload-box input[type=file]{display:none}
+.upload-btn{display:inline-block;background:var(--yellow);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 18px;font-weight:900;border-radius:8px;font-size:14px}
+.upload-status{font-size:12.5px;color:#6b6156;margin-top:9px;line-height:1.5;word-break:break-all}
+.upload-status.ok{color:var(--green);font-weight:700}
+.upload-status.err{color:var(--red);font-weight:700}
+.speed-title{font-weight:900;font-size:14px;margin:16px 0 8px}
+.speeds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:480px){.speeds{grid-template-columns:repeat(2,1fr)}}
+.speed{border:2.5px solid var(--ink);background:#fff;border-radius:9px;padding:8px 4px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.speed b{display:block;font-size:15px}
+.speed small{font-size:11px;color:#6b6156}
+.speed.on{background:var(--ink);color:#fff}
+.speed.on small{color:var(--yellow)}
+
+/* 动作说明 */
+.howto{margin:26px 0 6px}
+.howto h3{font-family:var(--disp);font-size:19px;letter-spacing:2px;margin-bottom:12px}
+.moves{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:820px){.moves{grid-template-columns:repeat(2,1fr)}}
+.move{background:#FFFDF6;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:10px;padding:12px 10px;text-align:center}
+.move .zi{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:24px;color:#fff}
+.move b{display:block;font-size:15px;margin-bottom:3px}
+.move small{display:block;font-size:11.5px;color:#6b6156;line-height:1.45;margin-bottom:7px}
+.move .key{display:inline-block;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:2px 10px;font-weight:900;font-size:12px;box-shadow:2px 2px 0 var(--ink)}
+.start-row{text-align:center;margin:30px 0 10px}
+#btn-start{font-family:var(--disp);font-size:27px;letter-spacing:5px;background:var(--red);color:#fff;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);border-radius:14px;padding:15px 52px;transition:transform .08s,box-shadow .08s}
+#btn-start:hover{transform:translate(2px,2px);box-shadow:5px 5px 0 var(--ink)}
+#btn-start:active{transform:translate(6px,6px);box-shadow:1px 1px 0 var(--ink)}
+.start-tip{font-size:12.5px;color:#6b6156;margin-top:12px}
+.foot{ text-align:center;font-size:11.5px;color:#9a8f82;padding:22px 16px 30px;line-height:1.7}
+
+/* ===== 游戏界面 ===== */
+#screen-game{background:var(--paper)}
+.hud{background:var(--ink);color:#fff;border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:20}
+.hud-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 16px;flex-wrap:wrap}
+.hud .money{display:flex;flex-direction:column;min-width:150px}
+.hud .money .lab{font-size:11px;color:var(--yellow);letter-spacing:2px}
+.hud .money .val{font-family:var(--disp);font-size:25px;color:#5CE08A;line-height:1.1}
+.hud .money .sub{font-size:10.5px;color:#9d9488}
+.hud .stat{text-align:center}
+.hud .stat .lab{font-size:10.5px;color:#9d9488;letter-spacing:1px}
+.hud .stat .val{font-family:var(--disp);font-size:21px;line-height:1.15}
+#hud-combo-val{color:var(--yellow)}
+.hud .juice{flex:1;min-width:150px}
+.hud .juice .lab{font-size:11px;color:var(--yellow);letter-spacing:2px;display:flex;justify-content:space-between}
+.hud .juice .bar{height:14px;border:2px solid #fff;border-radius:8px;overflow:hidden;background:#3a332b;margin-top:3px}
+.hud .juice .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),#FFD95E);transition:width .18s}
+#btn-pause{background:var(--yellow);border:2.5px solid #fff;color:var(--ink);font-weight:900;border-radius:8px;padding:7px 14px;font-size:13px}
+.stage-wrap{position:relative;max-width:1060px;margin:14px auto 0;height:min(62vh,560px);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:12px;overflow:hidden;background:#171310}
+#stage{display:block;width:100%;height:100%;touch-action:none}
+#judge{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);font-family:var(--disp);font-size:30px;letter-spacing:2px;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:3px 3px 0 rgba(0,0,0,.55);z-index:5}
+#judge.pop{animation:jpop .5s ease-out forwards}
+@keyframes jpop{0%{opacity:0;transform:translateX(-50%) scale(.5)}18%{opacity:1;transform:translateX(-50%) scale(1.18)}40%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-16px) scale(1)}}
+#danmaku{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.dm{position:absolute;left:100%;white-space:nowrap;font-family:var(--disp);font-size:17px;color:var(--yellow);text-shadow:2px 2px 0 rgba(0,0,0,.7);animation:dmfly linear forwards;letter-spacing:1px}
+.dm.hot{color:#FF7A5C;font-size:21px}
+@keyframes dmfly{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 110vw))}}
+.keys-row{max-width:1060px;margin:12px auto 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0 0 20px}
+.keycap{border:3px solid var(--ink);background:#FFFDF6;border-radius:10px;box-shadow:4px 4px 0 var(--ink);text-align:center;padding:8px 4px;user-select:none}
+.keycap .k{font-weight:900;font-size:15px;display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:1px 10px;background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.keycap .n{font-size:12px;font-weight:700;margin-top:5px}
+.keycap.flash{background:var(--yellow)}
+@media(max-width:480px){.keycap .k{font-size:12px;padding:1px 6px;white-space:nowrap}.keycap .n{font-size:10.5px}}
+.game-tip{text-align:center;font-size:11.5px;color:#9a8f82;padding-bottom:18px}
+
+/* 暂停 */
+#pause-overlay{position:fixed;inset:0;background:rgba(23,19,16,.78);display:none;align-items:center;justify-content:center;z-index:60}
+#pause-overlay.show{display:flex}
+.pause-card{background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 rgba(0,0,0,.5);border-radius:14px;padding:30px 36px;text-align:center;max-width:340px}
+.pause-card h3{font-family:var(--disp);font-size:28px;letter-spacing:3px;margin-bottom:8px}
+.pause-card p{font-size:13px;color:#6b6156;margin-bottom:18px}
+.pause-card button{display:block;width:100%;margin-top:10px;border:3px solid var(--ink);border-radius:10px;padding:10px;font-weight:900;font-size:16px;box-shadow:4px 4px 0 var(--ink)}
+#btn-resume{background:var(--green);color:#fff}
+#btn-quit{background:#fff}
+
+/* ===== 结算 ===== */
+#screen-result .wrap{max-width:680px}
+.result-card{background:#FFFDF6;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:16px;margin:34px auto;padding:30px 26px;position:relative}
+.result-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
+.stamp{width:132px;height:132px;border:6px solid var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);color:var(--red);flex:none;background:#fff}
+.stamp .g{font-family:var(--disp);font-size:64px;line-height:1}
+.stamp .t{font-size:12px;font-weight:900;letter-spacing:2px}
+.result-title h2{font-family:var(--disp);font-size:34px;letter-spacing:2px}
+.result-title p{font-size:13.5px;color:#6b6156;margin-top:6px;max-width:300px;line-height:1.6}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 6px}
+@media(max-width:560px){.result-grid{grid-template-columns:repeat(2,1fr)}}
+.rstat{border:2.5px solid var(--ink);border-radius:10px;background:#fff;padding:10px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.rstat .lab{font-size:11.5px;color:#6b6156}
+.rstat .val{font-family:var(--disp);font-size:23px;margin-top:2px}
+.rstat .val.money{color:var(--green)}
+.juice-zone{display:flex;align-items:center;gap:20px;justify-content:center;margin:20px 0 6px;flex-wrap:wrap}
+.tank{width:86px;height:170px;border:4px solid var(--ink);border-radius:14px;background:#fff;position:relative;overflow:hidden;flex:none}
+.tank .fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,#FFD95E,var(--gold));transition:height 1.2s cubic-bezier(.2,.8,.3,1)}
+.tank .mark{position:absolute;left:0;right:0;border-top:2px dashed rgba(27,22,17,.25);font-size:9px;color:#9a8f82;text-align:right;padding-right:3px}
+.juice-info{max-width:300px}
+.juice-info .big{font-family:var(--disp);font-size:30px;color:var(--gold);text-shadow:2px 2px 0 var(--ink)}
+.juice-info p{font-size:13px;color:#6b6156;line-height:1.7;margin-top:6px}
+.result-btns{display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.result-btns button{font-family:var(--disp);font-size:19px;letter-spacing:2px;border:3.5px solid var(--ink);border-radius:12px;padding:12px 30px;box-shadow:5px 5px 0 var(--ink)}
+#btn-again{background:var(--red);color:#fff}
+#btn-home{background:#fff}
+.result-quote{text-align:center;font-size:12.5px;color:#9a8f82;margin-top:20px;letter-spacing:1px}
+
+/* ===== 玩法模式 / 打工档案 ===== */
+.mode-panel{margin:22px 0 6px;transform:none}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.modes{grid-template-columns:repeat(2,1fr)}}
+.mode-card{border:3px solid var(--ink);background:#fff;border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:14px 10px;text-align:center;transition:transform .08s}
+.mode-card .mi{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;border:3px solid var(--ink);color:#fff;font-family:var(--disp);font-size:22px}
+.mode-card b{display:block;font-size:16px;margin-bottom:4px}
+.mode-card small{display:block;font-size:11.5px;color:#6b6156;line-height:1.45}
+.mode-card.on{background:var(--yellow)}
+.mode-card.on small{color:#4a3f33}
+.mode-card:active{transform:translate(2px,2px)}
+.career{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px;background:var(--ink);color:#cfc6ba;border-radius:10px;padding:10px 14px;font-size:12.5px}
+.career .ct{color:var(--yellow);font-weight:900;letter-spacing:2px}
+.career b{color:#5CE08A;font-size:14px}
+/* 尊严 / 老板血量条 */
+.hud-life .fill{background:linear-gradient(90deg,#FF5A3C,#FFC53D)}
+.hud-life.boss .fill{background:linear-gradient(90deg,#8A4FE8,#FF5A3C)}
+/* 结算扩展 / 成就 */
+.r-extra{margin:14px 0 0;text-align:center;font-family:var(--disp);font-size:19px;color:var(--blue);letter-spacing:1px}
+.r-achv{margin:14px 0 0;border:2.5px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:13px;color:#6b6156;line-height:1.7;background:#FFF9E8}
+.r-achv b{color:var(--gold)}
+#btn-share{background:var(--yellow)}
+/* 成就弹窗 */
+#toast{position:fixed;top:16px;right:16px;z-index:80;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast-item{background:var(--ink);color:#fff;border:3px solid var(--gold);border-radius:12px;box-shadow:5px 5px 0 rgba(0,0,0,.4);padding:12px 16px;min-width:220px;animation:toastin .35s ease-out,toastout .4s ease-in 3.6s forwards}
+.toast-item .tt{color:var(--gold);font-weight:900;font-size:12px;letter-spacing:2px}
+.toast-item .tn{font-family:var(--disp);font-size:19px;margin-top:2px}
+.toast-item .td{font-size:11.5px;color:#cfc6ba;margin-top:2px}
+@keyframes toastin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastout{to{opacity:0;transform:translateX(40px)}}
+</style>
+</head>
+<body>
+
+<!-- ================= 首页 ================= -->
+<section id="screen-home" class="screen active">
+  <div class="marquee"><div class="marquee-track" id="mq"></div></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="sticker s1">带薪动一动</div>
+      <div class="sticker s2">问薪无愧!</div>
+      <div class="sticker s3">窝囊费 +1</div>
+      <div class="badge">打工人带薪复健中心 · 工位限定</div>
+      <h1>薪汁缸</h1>
+      <div class="slogan">问<b>薪</b>无愧 · 夹臀有理 · 提肛无罪</div>
+      <div class="sub">上班可以坐着，身体也能动着 —— 把窝囊费榨成汁，把工位变成健身房</div>
+    </div>
+
+    <div class="panels">
+      <div class="panel tilt-l">
+        <h2><span class="no">1</span>薪资计时器 · 你的每一秒都值钱</h2>
+        <div class="field"><label>月薪</label><input id="in-salary" type="number" min="0" step="100" value="8000"><span class="unit">元/月</span></div>
+        <div class="field"><label>月工作天数</label><input id="in-days" type="number" min="1" max="31" step="0.5" value="22"><span class="unit">天</span></div>
+        <div class="field"><label>上班时间</label><input id="in-start" type="time" value="09:00"><span class="unit">打卡</span></div>
+        <div class="field"><label>下班时间</label><input id="in-end" type="time" value="18:00"><span class="unit">弹射</span></div>
+        <div class="field"><label>午休扣除</label><input id="in-lunch" type="number" min="0" max="4" step="0.5" value="1"><span class="unit">小时</span></div>
+        <div class="rate-row">
+          <div class="rate-chip">时薪 <b id="out-hour">¥0.00</b></div>
+          <div class="rate-chip">分薪 <b id="out-min">¥0.00</b></div>
+          <div class="rate-chip">秒薪 <b id="out-sec">¥0.0000</b></div>
+        </div>
+        <div class="money-live">
+          <div class="row"><span>今日理论入账</span><b id="out-daytotal">¥0.00</b></div>
+          <div class="big"><span class="lab"><span class="coin"></span>今日已赚</span><span class="val" id="out-today">¥0.00</span></div>
+          <div class="status" id="out-status">正在计算被剥削进度…</div>
+        </div>
+      </div>
+
+      <div class="panel tilt-r">
+        <h2><span class="no">2</span>节奏来源 · 选一首榨</h2>
+        <div class="seg">
+          <button id="seg-builtin" class="on" type="button">内置神曲《薪汁进行曲》</button>
+          <button id="seg-upload" type="button">上传我的音乐</button>
+        </div>
+        <div id="box-builtin" style="font-size:13px;color:#6b6156;line-height:1.7">
+          120 BPM 原创无厘头进行曲：鼓点即臀点，<b style="color:var(--gold)">金色音符 = 提肛</b>，听到「boing」就提，别犹豫。
+        </div>
+        <div id="box-upload" class="upload-box" style="display:none">
+          <label class="upload-btn" for="file-music">选择音频文件（mp3 / wav / m4a…）</label>
+          <input id="file-music" type="file" accept="audio/*">
+          <div class="upload-status" id="upload-status">未选择文件。上传后自动分析鼓点，生成专属节奏谱。</div>
+        </div>
+        <div class="speed-title">节奏快慢 · 量力而夹</div>
+        <div class="speeds" id="speeds">
+          <button class="speed" data-rate="0.75" type="button"><b>0.75×</b><small>养生慢摇</small></button>
+          <button class="speed on" data-rate="1" type="button"><b>1.0×</b><small>标准带薪</small></button>
+          <button class="speed" data-rate="1.25" type="button"><b>1.25×</b><small>大小周冲刺</small></button>
+          <button class="speed" data-rate="1.5" type="button"><b>1.5×</b><small>007 福报</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel mode-panel">
+      <h2><span class="no">3</span>玩法模式 · 今天怎么榨</h2>
+      <div class="modes" id="modes">
+        <button class="mode-card on" data-mode="classic" type="button"><span class="mi" style="background:var(--red)">经</span><b>经典带薪</b><small>整首神曲，冲评级榨满缸</small></button>
+        <button class="mode-card" data-mode="endless" type="button"><span class="mi" style="background:var(--blue)">无</span><b>无尽摸鱼</b><small>越夹越快，尊严归零就下班</small></button>
+        <button class="mode-card" data-mode="boss" type="button"><span class="mi" style="background:var(--purple)">板</span><b>老板狙击战</b><small>拒绝画饼/开会/需求，榨干老板</small></button>
+        <button class="mode-card" data-mode="zen" type="button"><span class="mi" style="background:var(--green)">禅</span><b>禅定养生</b><small>漏夹不断连击，佛系复健</small></button>
+      </div>
+      <div class="career" id="career">
+        <span class="ct">打工档案</span>
+        <span>上岗 <b id="c-plays">0</b> 次</span>
+        <span>累计薪汁 <b id="c-juice">0</b> mL</span>
+        <span>累计带薪 <b id="c-money">¥0</b></span>
+        <span>最高连击 <b id="c-combo">0</b></span>
+        <span>成就 <b id="c-achv">0/10</b></span>
+      </div>
+    </div>
+
+    <div class="howto">
+      <h3>工位五式 · 跟着音符左右开弓（手机可直接点按对应轨道）</h3>
+      <div class="moves">
+        <div class="move"><div class="zi" style="background:var(--red)">臀</div><b>左右夹臀</b><small>坐姿夹紧臀部，音符标左夹左、标右夹右</small><span class="key">D</span></div>
+        <div class="move"><div class="zi" style="background:var(--blue)">膝</div><b>左右抬膝</b><small>坐姿交替抬膝，幅度随缘，老板看不见为准</small><span class="key">F</span></div>
+        <div class="move"><div class="zi" style="background:var(--gold)">肛</div><b>提肛</b><small>懂的都懂，收紧上提，金色音符限定</small><span class="key">空格</span></div>
+        <div class="move"><div class="zi" style="background:var(--green)">脚</div><b>左右勾脚</b><small>脚跟撑地，脚尖左右勾起，鞋里暗中发力</small><span class="key">J</span></div>
+        <div class="move"><div class="zi" style="background:var(--purple)">胛</div><b>左右肩胛收紧</b><small>左右肩胛骨向脊柱靠拢，假装在思考工作</small><span class="key">K</span></div>
+      </div>
+    </div>
+
+    <div class="start-row">
+      <button id="btn-start" type="button">开始带薪榨汁</button>
+      <div class="start-tip">键盘 D / F / 空格 / J / K ·  Esc 暂停 · 四种玩法任选 · 夹得越准，薪汁越满，老板越亏</div>
+    </div>
+    <div class="foot">本 demo 致敬工位运动博主「带薪动一动」与全网「问薪无愧」文学 · 仅供工位娱乐，动作请量力而行，不构成医学建议<br>薪资计算为理论值，实际到账以老板心情为准 · 提肛虽好，可不要贪杯哦</div>
+  </div>
+</section>
+
+<!-- ================= 游戏 ================= -->
+<section id="screen-game" class="screen">
+  <div class="hud">
+    <div class="hud-in">
+      <div class="money">
+        <span class="lab">本次带薪已赚</span>
+        <span class="val" id="hud-money">¥0.00</span>
+        <span class="sub" id="hud-rate">秒薪 ¥0.0000 · 夹中另有绩效</span>
+      </div>
+      <div class="stat"><div class="lab">连击</div><div class="val" id="hud-combo-val">0</div></div>
+      <div class="stat"><div class="lab">薪汁分</div><div class="val" id="hud-score">0</div></div>
+      <div class="juice">
+        <div class="lab"><span>薪汁缸</span><span id="juice-ml">0 mL</span></div>
+        <div class="bar"><div class="fill" id="juice-fill"></div></div>
+      </div>
+      <div class="juice hud-life" id="hud-life" style="display:none">
+        <div class="lab"><span id="life-label">尊严值</span><span id="life-num">100</span></div>
+        <div class="bar"><div class="fill" id="life-fill"></div></div>
+      </div>
+      <button id="btn-pause" type="button">暂停 (Esc)</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stage-wrap" id="stage-wrap">
+      <canvas id="stage"></canvas>
+      <div id="danmaku"></div>
+      <div id="judge"></div>
+    </div>
+    <div class="keys-row" id="keys-row">
+      <div class="keycap" data-lane="0"><span class="k">D</span><div class="n">左右夹臀</div></div>
+      <div class="keycap" data-lane="1"><span class="k">F</span><div class="n">左右抬膝</div></div>
+      <div class="keycap" data-lane="2"><span class="k">空格</span><div class="n">提肛</div></div>
+      <div class="keycap" data-lane="3"><span class="k">J</span><div class="n">左右勾脚</div></div>
+      <div class="keycap" data-lane="4"><span class="k">K</span><div class="n">左右肩胛</div></div>
+    </div>
+    <div class="game-tip">音符落到「工位警戒线」时按下对应键并做出动作 · 左/右标记指挥你的身体 · 空夹不扣钱，漏夹老板笑</div>
+  </div>
+</section>
+
+<!-- ================= 结算 ================= -->
+<section id="screen-result" class="screen">
+  <div class="marquee"><div class="marquee-track" id="mq2"></div></div>
+  <div class="wrap">
+    <div class="result-card">
+      <div class="result-head">
+        <div class="stamp"><span class="g" id="r-grade">S</span><span class="t" id="r-gradename">肛铁侠</span></div>
+        <div class="result-title">
+          <h2 id="r-title">榨汁完毕，问薪无愧</h2>
+          <p id="r-desc">本次工位复健报告已生成，建议抄送老板（不建议）。</p>
+        </div>
+      </div>
+      <div class="result-grid">
+        <div class="rstat"><div class="lab">薪汁分</div><div class="val" id="r-score">0</div></div>
+        <div class="rstat"><div class="lab">最高连击</div><div class="val" id="r-combo">0</div></div>
+        <div class="rstat"><div class="lab">臀肌激活度</div><div class="val" id="r-acc">0%</div></div>
+        <div class="rstat"><div class="lab">完美 / 良好 / 漏夹</div><div class="val" id="r-pgm" style="font-size:18px">0/0/0</div></div>
+        <div class="rstat"><div class="lab">本次带薪收益</div><div class="val money" id="r-money">¥0.00</div></div>
+        <div class="rstat"><div class="lab">其中夹臀绩效</div><div class="val money" id="r-bonus">¥0.00</div></div>
+      </div>
+      <div class="r-extra" id="r-extra" style="display:none"></div>
+      <div class="r-achv" id="r-achv" style="display:none"></div>
+      <div class="juice-zone">
+        <div class="tank">
+          <div class="mark" style="bottom:75%">75%</div>
+          <div class="mark" style="bottom:50%">50%</div>
+          <div class="mark" style="bottom:25%">25%</div>
+          <div class="fill" id="r-tankfill"></div>
+        </div>
+        <div class="juice-info">
+          <div class="big" id="r-juice">0 mL 薪汁</div>
+          <p id="r-convert">相当于 0 杯奶茶 · 老板血亏 ¥0.00<br>每一滴都是问薪无愧的证明。</p>
+        </div>
+      </div>
+      <div class="result-btns">
+        <button id="btn-again" type="button">再来一缸</button>
+        <button id="btn-share" type="button">复制战报</button>
+        <button id="btn-home" type="button">回家算账</button>
+      </div>
+      <div class="result-quote" id="r-quote">「今天你提肛了吗？」</div>
+    </div>
+  </div>
+</section>
+
+<!-- 暂停浮层 -->
+<div id="pause-overlay">
+  <div class="pause-card">
+    <h3>暂停中</h3>
+    <p>老板路过？先装作在看报表。<br>薪汁不会蒸发，工资继续计时。</p>
+    <button id="btn-resume" type="button">继续榨汁</button>
+    <button id="btn-quit" type="button">不夹了，回家</button>
+  </div>
+</div>
+
+<!-- 成就弹窗 -->
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   薪汁缸 XIN ZHI GANG —— 问薪无愧 · 带薪节奏操
+   ========================================================= */
+
+/* ---------- 常量与文案 ---------- */
+const LANES = [
+  {zi:'臀', name:'夹臀', color:'#FF5A3C', key:'D', code:'KeyD'},
+  {zi:'膝', name:'抬膝', color:'#4D7DFF', key:'F', code:'KeyF'},
+  {zi:'肛', name:'提肛', color:'#F2A93B', key:'空格', code:'Space'},
+  {zi:'脚', name:'勾脚', color:'#2FBF71', key:'J', code:'KeyJ'},
+  {zi:'胛', name:'肩胛', color:'#A66CFF', key:'K', code:'KeyK'}
+];
+const JUDGE_TXT = {
+  perfect:['完美夹臀!','膝盖起飞!','肛铁意志!','勾脚入魂!','肩胛炸裂!'],
+  good:['夹到了','抬了','提住了','勾到了','夹紧了'],
+  miss:['臀松了!','膝盖罢工!','肛铁失守!','脚滑了!','肩膀塌了!'],
+  empty:'空夹! 臀到用时方恨松'
+};
+const DM_POOL = [
+  '问薪无愧，夹臀有理','你夹的不是臀，是窝囊费','提肛一次，尊严+1',
+  '薪尽自然凉，动一动回血','千薪万苦，不如一夹','老板画的饼，不如自己榨的汁',
+  '工位一平米，健康无价','今天你提肛了吗','拿多少钱，夹多少臀',
+  '将薪比薪，越夹越薪','薪安理得，臀无反顾','一薪二用，左右开弓'
+];
+const DM_HOT = {10:'连击×10 · 窝囊费正在到账',25:'连击×25 · 老板的跑车少了个轮子',50:'连击×50 · 人力资源部已注意到你',100:'连击×100 · 你就是薪汁缸本缸'};
+const QUOTES = [
+  '「今天你提肛了吗？」','「我的薪资，让我摸鱼时毫无愧疚感。」',
+  '「夹臀两分钟，健康一辈子。」','「工资锁死了欲望，但锁不住我的臀。」',
+  '「别人提刀，我提肛。」','「工位虽小，五脏俱全，肛铁意志。」'
+];
+const GRADES = [
+  {min:.95,g:'S',name:'肛铁侠',title:'榨汁完毕，问薪无愧',desc:'汁量爆表，臀力觉醒。建议直接把这份报告贴老板工位上。'},
+  {min:.85,g:'A',name:'带薪战神',title:'这一缸，榨得漂亮',desc:'老板以为你在敲代码，其实你在敲自己的臀。双赢（你赢两次）。'},
+  {min:.70,g:'B',name:'摸鱼熟练工',title:'汁有点少，但问薪无愧',desc:'节奏尚可，臀力待充。下一缸争取把老板的玛莎拉蒂榨成自行车。'},
+  {min:.50,g:'C',name:'臀待提高',title:'薪汁半缸，同志仍需努力',desc:'漏夹有点多，老板在监控里笑出了声。建议午休加练。'},
+  {min:-1,g:'D',name:'老板赢了',title:'这缸基本是白开水',desc:'没关系，工资照拿，臀照松。明天继续带薪复健，问薪无愧。'}
+];
+
+/* ---------- 全局状态 ---------- */
+let state = 'home';           // home | playing | paused | result | loading
+let audioCtx = null;
+let musicMode = 'builtin';    // builtin | upload
+let rate = 1;
+let uploadedBuffer = null, uploadedChart = null, uploadedName = '';
+let builtinPromise = null;
+
+let chart = [], noteIdx = 0, duration = 0;
+let source = null, gainNode = null, startCtx = 0;
+let score = 0, combo = 0, maxCombo = 0, perfect = 0, good = 0, miss = 0, juice = 0, bonusMoney = 0;
+let effects = [], lastDm = 0, lastHot = 0;
+let perSecond = 0;
+
+/* 玩法模式 */
+let mode = 'classic';         // classic | endless | boss | zen
+let approachTime = 2.0;
+let dignity = 100;            // 无尽模式尊严值
+let bossHp = 0, bossMax = 1800;
+let endlessBar = 0, eLastLane = -1, eLastCount = 0;
+let survival = 0, bossDamage = 0, lastResult = null;
+const MODE_NAME = {classic:'经典带薪', endless:'无尽摸鱼', boss:'老板狙击战', zen:'禅定养生'};
+const GRADE_RANK = {S:0,A:1,B:2,C:3,D:4};
+
+/* 成就 */
+const ACHV = [
+  {id:'first', name:'首次上岗', desc:'完成第一次带薪榨汁', test:c=>c.plays>=1},
+  {id:'j100',  name:'初榨成汁', desc:'累计薪汁 ≥ 100 mL', test:c=>c.totalJuice>=100},
+  {id:'j1000', name:'榨汁老手', desc:'累计薪汁 ≥ 1000 mL', test:c=>c.totalJuice>=1000},
+  {id:'c50',   name:'臀力觉醒', desc:'最高连击 ≥ 50', test:c=>c.bestCombo>=50},
+  {id:'c100',  name:'肛铁意志', desc:'最高连击 ≥ 100', test:c=>c.bestCombo>=100},
+  {id:'s',     name:'肛铁侠',   desc:'取得 S 级评价', test:c=>c.bestGrade==='S'},
+  {id:'m100',  name:'窝囊费大亨', desc:'累计带薪收益 ≥ ¥100', test:c=>c.totalMoney>=100},
+  {id:'e60',   name:'摸鱼常青树', desc:'无尽模式存活 ≥ 60 秒', test:c=>c.endlessBest>=60},
+  {id:'boss',  name:'榨干老板', desc:'在老板狙击战获胜', test:c=>c.bossWins>=1},
+  {id:'p10',   name:'资深带薪', desc:'累计游玩 ≥ 10 次', test:c=>c.plays>=10}
+];
+function blankCareer(){ return {plays:0,totalJuice:0,totalMoney:0,totalHits:0,bestCombo:0,bestGrade:'D',bestAcc:0,endlessBest:0,bossWins:0,unlocked:{}}; }
+function loadCareer(){ try{ const c=JSON.parse(localStorage.getItem('xzg_career')); if(c&&typeof c==='object') return Object.assign(blankCareer(),c);}catch(e){} return blankCareer(); }
+function saveCareer(){ try{ localStorage.setItem('xzg_career',JSON.stringify(career)); }catch(e){} }
+let career = loadCareer();
+
+const $ = id => document.getElementById(id);
+const canvas = $('stage'), ctx2d = canvas.getContext('2d');
+let CW = 0, CH = 0, DPR = 1;
+
+/* ---------- 跑马灯 ---------- */
+(function(){
+  const txt = '<span>问薪无愧 ★</span><span>夹臀有理 ★</span><span>提肛无罪 ★</span><span>带薪榨汁 ★</span><span>窝囊费到账 ★</span><span>左右开弓 ★</span><span>肛铁意志 ★</span><span>将薪比薪 ★</span>';
+  $('mq').innerHTML = txt + txt;
+  $('mq2').innerHTML = txt + txt;
+})();
+
+/* ---------- 薪资计时器 ---------- */
+function num(id, def){ const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : def; }
+function workSeconds(){
+  const s = $('in-start').value || '09:00', e = $('in-end').value || '18:00';
+  const [sh,sm] = s.split(':').map(Number), [eh,em] = e.split(':').map(Number);
+  let sec = (eh*3600+em*60) - (sh*3600+sm*60);
+  if(sec <= 0) sec += 86400; // 跨天夜班，辛苦了
+  sec -= num('in-lunch',1)*3600;
+  return Math.max(sec, 1800);
+}
+function recalcSalary(){
+  const salary = num('in-salary',8000), days = Math.max(num('in-days',22),1);
+  const daily = salary/days;
+  perSecond = daily/workSeconds();
+  $('out-hour').textContent = '¥' + (perSecond*3600).toFixed(2);
+  $('out-min').textContent  = '¥' + (perSecond*60).toFixed(2);
+  $('out-sec').textContent  = '¥' + perSecond.toFixed(4);
+  $('out-daytotal').textContent = '¥' + daily.toFixed(2);
+  $('hud-rate').textContent = '秒薪 ¥' + perSecond.toFixed(4) + ' · 夹中另有绩效';
+}
+function tickToday(){
+  const s = $('in-start').value || '09:00', e = $('in-end').value || '18:00';
+  const now = new Date();
+  const [sh,sm] = s.split(':').map(Number), [eh,em] = e.split(':').map(Number);
+  const start = new Date(now); start.setHours(sh,sm,0,0);
+  const end = new Date(now); end.setHours(eh,em,0,0);
+  if(end <= start) end.setDate(end.getDate()+1);
+  const lunch = num('in-lunch',1)*3600;
+  let elapsed = (now - start)/1000;
+  let status;
+  if(now < start){ elapsed = 0; status = '还没到上班时间，先养精蓄锐'; }
+  else if(now >= end){ elapsed = workSeconds()+lunch; status = '已下班！今日窝囊费落袋为安'; }
+  else { status = '正在被剥削…每一秒都在回血'; }
+  elapsed = Math.min(Math.max(elapsed - lunch, 0), workSeconds());
+  $('out-today').textContent = '¥' + (elapsed*perSecond).toFixed(2);
+  $('out-status').textContent = status;
+}
+['in-salary','in-days','in-start','in-end','in-lunch'].forEach(id=>{
+  $(id).addEventListener('input', ()=>{ recalcSalary(); tickToday(); });
+});
+recalcSalary(); tickToday();
+setInterval(tickToday, 250);
+
+/* ---------- 音乐模式 / 速度 ---------- */
+$('seg-builtin').addEventListener('click', ()=>{
+  musicMode='builtin';
+  $('seg-builtin').classList.add('on'); $('seg-upload').classList.remove('on');
+  $('box-builtin').style.display=''; $('box-upload').style.display='none';
+});
+$('seg-upload').addEventListener('click', ()=>{
+  musicMode='upload';
+  $('seg-upload').classList.add('on'); $('seg-builtin').classList.remove('on');
+  $('box-upload').style.display=''; $('box-builtin').style.display='none';
+});
+$('speeds').addEventListener('click', ev=>{
+  const b = ev.target.closest('.speed'); if(!b) return;
+  rate = parseFloat(b.dataset.rate);
+  document.querySelectorAll('.speed').forEach(x=>x.classList.toggle('on', x===b));
+});
+
+/* ---------- 玩法模式选择 ---------- */
+$('modes').addEventListener('click', ev=>{
+  const b = ev.target.closest('.mode-card'); if(!b) return;
+  mode = b.dataset.mode;
+  document.querySelectorAll('.mode-card').forEach(x=>x.classList.toggle('on', x===b));
+});
+
+/* ---------- 打工档案 / 成就 ---------- */
+function renderCareer(){
+  $('c-plays').textContent = career.plays;
+  $('c-juice').textContent = Math.round(career.totalJuice);
+  $('c-money').textContent = '¥' + career.totalMoney.toFixed(0);
+  $('c-combo').textContent = career.bestCombo;
+  $('c-achv').textContent = Object.keys(career.unlocked).length + '/' + ACHV.length;
+}
+function toastAchv(a){
+  const box=$('toast');
+  const d=document.createElement('div');
+  d.className='toast-item';
+  d.innerHTML='<div class="tt">成就达成</div><div class="tn">'+a.name+'</div><div class="td">'+a.desc+'</div>';
+  box.appendChild(d);
+  setTimeout(()=>d.remove(),4200);
+}
+renderCareer();
+
+/* ---------- 音频上下文 ---------- */
+function ensureAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+const mtof = m => 440*Math.pow(2,(m-69)/12);
+
+/* ---------- 内置神曲：离线合成 ---------- */
+function renderBuiltin(){
+  const sr=24000, bpm=120, spb=60/bpm, bars=40, dur=bars*4*spb;
+  const oc = new OfflineAudioContext(1, Math.ceil(sr*dur), sr);
+  const master = oc.createGain(); master.gain.value=.85;
+  const comp = oc.createDynamicsCompressor();
+  master.connect(comp); comp.connect(oc.destination);
+  const nb = oc.createBuffer(1, sr, sr);
+  const nd = nb.getChannelData(0);
+  for(let i=0;i<sr;i++) nd[i]=Math.random()*2-1;
+  // 共享滤波器，减少节点数，加快离线渲染
+  const hatF=oc.createBiquadFilter(); hatF.type='highpass'; hatF.frequency.value=7600; hatF.connect(master);
+  const snF=oc.createBiquadFilter(); snF.type='bandpass'; snF.frequency.value=1900; snF.Q.value=.9; snF.connect(master);
+  const baF=oc.createBiquadFilter(); baF.type='lowpass'; baF.frequency.value=480; baF.connect(master);
+  const leF=oc.createBiquadFilter(); leF.type='lowpass'; leF.frequency.value=2600; leF.connect(master);
+
+  function env(g,t,a,peak,dec){ g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+dec); }
+  function kick(t){
+    const o=oc.createOscillator(), g=oc.createGain();
+    o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(45,t+.12);
+    env(g,t,.004,.9,.3); o.connect(g); g.connect(master); o.start(t); o.stop(t+.32);
+  }
+  function snare(t){
+    const s=oc.createBufferSource(); s.buffer=nb;
+    const g=oc.createGain(); env(g,t,.002,.34,.15);
+    s.connect(g); g.connect(snF); s.start(t); s.stop(t+.16);
+  }
+  function hat(t,open){
+    const s=oc.createBufferSource(); s.buffer=nb;
+    const g=oc.createGain(); env(g,t,.001,open?.12:.065,open?.18:.045);
+    s.connect(g); g.connect(hatF); s.start(t); s.stop(t+(open?.2:.06));
+  }
+  function bass(t,midi,len){
+    const o=oc.createOscillator(); o.type='sawtooth'; o.frequency.value=mtof(midi);
+    const g=oc.createGain(); env(g,t,.005,.24,len);
+    o.connect(g); g.connect(baF); o.start(t); o.stop(t+len+.05);
+  }
+  function lead(t,midi,len,vol){
+    const o=oc.createOscillator(); o.type='square'; o.frequency.value=mtof(midi);
+    const g=oc.createGain(); env(g,t,.006,vol,len*.95);
+    o.connect(g); g.connect(leF); o.start(t); o.stop(t+len+.05);
+  }
+  function boing(t){
+    const o=oc.createOscillator(), g=oc.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(170,t);
+    o.frequency.exponentialRampToValueAtTime(560,t+.1);
+    o.frequency.exponentialRampToValueAtTime(230,t+.3);
+    env(g,t,.008,.34,.38);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+.4);
+  }
+
+  const roots=[36,36,33,33,29,29,31,31];
+  const riffA=[[0,67],[.5,67],[1,69],[1.5,67],[2,64],[2.5,62],[3,60],[3.5,62]];
+  const riffB=[[0,64],[.5,62],[1,60],[1.5,62],[2,64],[2.5,64],[3,62]];
+  const riffC=[[0,72],[.5,72],[1,74],[1.5,72],[2,69],[2.5,67],[3,69],[3.5,72]];
+  const riffD=[[0,74],[.5,72],[1,69],[1.5,67],[2,64],[2.5,67],[3,69],[3.5,67]];
+
+  for(let bar=0;bar<bars;bar++){
+    const bt=bar*4*spb, root=roots[bar%8];
+    const section = bar<4?0 : bar<20?1 : bar<36?2 : 3;
+    for(let b=0;b<4;b++){
+      kick(bt+b*spb);
+      if(b===1||b===3) snare(bt+b*spb);
+    }
+    for(let k=0;k<8;k++){
+      hat(bt+k*spb/2, k===7 && bar%2===1);
+      bass(bt+k*spb/2, root+(k%2?12:0), .22);
+    }
+    let riff=null, vol=.1;
+    if(section===1) riff = bar%2? riffB:riffA;
+    else if(section===2){ riff = bar%2? riffD:riffC; vol=.12; }
+    else if(section===3){ riff=[[0,60],[2,64],[3,67]]; vol=.08*(1-(bar-36)/5); }
+    if(riff) for(const [off,m] of riff) lead(bt+off*spb, m, .24, vol);
+    if(bar>=4 && bar<36 && bar%4===0) boing(bt);
+  }
+  return oc.startRendering();
+}
+function getBuiltin(){
+  if(!builtinPromise) builtinPromise = renderBuiltin();
+  return builtinPromise;
+}
+
+/* ---------- 内置谱面 ---------- */
+function buildBuiltinChart(){
+  const spb=.5, notes=[];
+  let lastLane=-1, lastCount=0;
+  const pick=()=>{
+    let l;
+    do{ l=[0,1,3,4][Math.floor(Math.random()*4)]; }while(l===lastLane && lastCount>=2);
+    lastCount = l===lastLane? lastCount+1 : 1; lastLane=l; return l;
+  };
+  const verseP=[[0,2,4,6],[0,2,3,4,6],[0,1,2,4,5,6],[0,2,4,5,6]];
+  const chorusP=[[0,1,2,3,4,6],[0,1,2,4,5,6,7],[0,2,3,4,5,6],[0,1,2,3,4,5,6,7]];
+  for(let bar=0;bar<40;bar++){
+    let slots;
+    if(bar===0) slots=[4];
+    else if(bar<4) slots=[0,4];
+    else if(bar<20) slots=verseP[bar%4];
+    else if(bar<36) slots=chorusP[bar%4];
+    else slots=[0,4];
+    for(const s of slots){
+      const t=bar*2+s*.25;
+      if(bar>=4 && bar<36 && bar%4===0 && s===0){
+        notes.push({t, lane:2, side:null, judged:false});
+        lastLane=2; lastCount=1;
+      }else{
+        notes.push({t, lane:pick(), side:Math.random()<.5?'L':'R', judged:false});
+      }
+    }
+  }
+  return notes;
+}
+
+/* ---------- 上传音乐：onset 检测 ---------- */
+$('file-music').addEventListener('change', async ev=>{
+  const file = ev.target.files[0]; if(!file) return;
+  const st=$('upload-status');
+  st.className='upload-status'; st.textContent='解码中…正在把鼓点腌入味';
+  try{
+    const ac=ensureAudio();
+    const buf=await file.arrayBuffer();
+    const audio=await ac.decodeAudioData(buf);
+    uploadedBuffer=audio; uploadedName=file.name;
+    uploadedChart=detectOnsets(audio);
+    const mm=Math.floor(audio.duration/60), ss=Math.floor(audio.duration%60);
+    st.className='upload-status ok';
+    st.textContent='《'+file.name+'》 · '+mm+'分'+String(ss).padStart(2,'0')+'秒 · 已生成 '+uploadedChart.length+' 个节奏点，随时开榨';
+  }catch(err){
+    st.className='upload-status err';
+    st.textContent='解码失败：'+(err&&err.message?err.message:'换个 mp3/wav 试试');
+    uploadedBuffer=null; uploadedChart=null;
+  }
+});
+function detectOnsets(buffer){
+  const sr=buffer.sampleRate;
+  const c0=buffer.getChannelData(0);
+  const c1=buffer.numberOfChannels>1?buffer.getChannelData(1):null;
+  const hop=512, win=1024;
+  const n=Math.max(0,Math.floor((c0.length-win)/hop));
+  const energy=new Float32Array(n);
+  for(let i=0;i<n;i++){
+    let sum=0; const off=i*hop;
+    for(let j=0;j<win;j++){ const v=c1?(c0[off+j]+c1[off+j])*.5:c0[off+j]; sum+=v*v; }
+    energy[i]=sum/win;
+  }
+  const flux=new Float32Array(n);
+  let gmax=0;
+  for(let i=1;i<n;i++){ flux[i]=Math.max(0,energy[i]-energy[i-1]); if(flux[i]>gmax)gmax=flux[i]; }
+  const tw=Math.max(8,Math.round(.45*sr/hop));
+  const onsets=[];
+  let run=0;
+  for(let i=2;i<n-1;i++){
+    run+=flux[i]; if(i>tw) run-=flux[i-tw];
+    const mean=run/Math.min(i,tw);
+    const thr=mean*1.55+gmax*.045;
+    if(flux[i]>thr && flux[i]>=flux[i-1] && flux[i]>=flux[i+1] && flux[i]>gmax*.06){
+      const t=i*hop/sr;
+      if(t<.4 || t>buffer.duration-1) continue;
+      if(onsets.length && t-onsets[onsets.length-1].t<.16) continue;
+      onsets.push({t, s:flux[i]});
+    }
+  }
+  let picked=onsets;
+  if(picked.length>450){
+    picked=[...picked].sort((a,b)=>b.s-a.s).slice(0,450).sort((a,b)=>a.t-b.t);
+  }
+  if(picked.length<12) picked=gridFallback(buffer.duration, picked);
+  return assignLanes(picked);
+}
+function gridFallback(dur, seed){
+  let bpm=120;
+  if(seed.length>=4){
+    const iois=[]; for(let i=1;i<seed.length;i++) iois.push(seed[i].t-seed[i-1].t);
+    iois.sort((a,b)=>a-b);
+    const med=iois[Math.floor(iois.length/2)];
+    if(med>0) bpm=Math.min(180,Math.max(60,60/med));
+  }
+  const step=60/bpm/2, out=[];
+  for(let t=1;t<dur-1;t+=step){
+    if(Math.random()<.62) out.push({t, s:1});
+  }
+  return out;
+}
+function assignLanes(onsets){
+  const notes=[]; let lastLane=-1,lastCount=0,lastT=-9;
+  for(const o of onsets){
+    let lane;
+    if(o.t-lastT>=.45 && Math.random()<.14){ lane=2; }
+    else{
+      do{ lane=[0,1,3,4][Math.floor(Math.random()*4)]; }while(lane===lastLane&&lastCount>=2);
+    }
+    lastCount=lane===lastLane?lastCount+1:1; lastLane=lane; lastT=o.t;
+    notes.push({t:o.t, lane, side:lane===2?null:(Math.random()<.5?'L':'R'), judged:false});
+  }
+  return notes;
+}
+
+/* ---------- 屏幕切换 ---------- */
+function showScreen(name){
+  ['home','game','result'].forEach(n=>$('screen-'+n).classList.toggle('active', n===name));
+  if(name==='game') requestAnimationFrame(fitCanvas);
+  window.scrollTo(0,0);
+}
+
+/* ---------- 画布 ---------- */
+function fitCanvas(){
+  const wrap=$('stage-wrap');
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  CW=wrap.clientWidth; CH=wrap.clientHeight;
+  canvas.width=CW*DPR; canvas.height=CH*DPR;
+  ctx2d.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize', ()=>{ if(state==='playing'||state==='paused'||state==='loading') fitCanvas(); });
+
+/* ---------- 谱面工具：无尽 / Boss ---------- */
+function pickEndlessLane(){
+  let l;
+  do{ l=[0,1,3,4][Math.floor(Math.random()*4)]; }while(l===eLastLane&&eLastCount>=2);
+  eLastCount=l===eLastLane?eLastCount+1:1; eLastLane=l; return l;
+}
+function genEndlessAhead(pos){
+  const barLen=2;
+  while(endlessBar*barLen < pos+8){
+    const t0=endlessBar*barLen;
+    const lvl=Math.floor(t0/20);
+    const density=Math.min(7,3+lvl);
+    const pool=[0,1,2,3,4,5,6,7], slots=[];
+    for(let k=0;k<density&&pool.length;k++){ slots.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+    slots.sort((a,b)=>a-b);
+    for(const s of slots){
+      const t=t0+s*0.25;
+      if(t<1.2) continue;
+      const lane=pickEndlessLane();
+      chart.push({t, lane, side:lane===2?null:(Math.random()<.5?'L':'R'), judged:false});
+    }
+    endlessBar++;
+  }
+}
+function addBossNotes(arr,dur){
+  const types=[{zi:'饼',txt:'画饼'},{zi:'会',txt:'开会'},{zi:'需',txt:'需求变更'}];
+  for(let t=5;t<dur-2;t+=6){
+    const ty=types[Math.floor(Math.random()*types.length)];
+    arr.push({t, lane:Math.floor(Math.random()*5), side:null, judged:false, boss:true, bossZi:ty.zi, bossTxt:ty.txt});
+  }
+  arr.sort((a,b)=>a.t-b.t);
+}
+
+/* ---------- 开局 ---------- */
+async function startGame(){
+  if(state==='loading') return;
+  if(musicMode==='upload' && (!uploadedBuffer||!uploadedChart||!uploadedChart.length)){
+    const st=$('upload-status');
+    st.className='upload-status err';
+    st.textContent='还没上传音乐！先选一首歌，或切回内置神曲《薪汁进行曲》。';
+    return;
+  }
+  const ac=ensureAudio();
+  try{ await ac.resume(); }catch(e){}
+  showScreen('game');
+  fitCanvas();
+  state='loading';
+  let buffer;
+  if(musicMode==='builtin'){ buffer=await getBuiltin(); }
+  else{ buffer=uploadedBuffer; }
+
+  if(mode==='endless'){
+    chart=[]; endlessBar=0; eLastLane=-1; eLastCount=0;
+    genEndlessAhead(0);
+    duration=1e9;
+  }else{
+    chart = musicMode==='builtin' ? buildBuiltinChart() : uploadedChart.map(n=>({...n, judged:false}));
+    duration=buffer.duration;
+    if(mode==='boss') addBossNotes(chart,duration);
+  }
+
+  score=0;combo=0;maxCombo=0;perfect=0;good=0;miss=0;juice=0;bonusMoney=0;
+  effects=[];noteIdx=0;lastDm=0;lastHot=0;
+  dignity=100; bossHp=bossMax; bossDamage=0; survival=0;
+  approachTime = mode==='zen'?2.4:2.0;
+  $('hud-combo-val').textContent='0';
+  $('hud-score').textContent='0';
+  $('juice-ml').textContent='0 mL';
+  $('juice-fill').style.width='0%';
+  $('danmaku').innerHTML='';
+  const life=$('hud-life');
+  if(mode==='endless'||mode==='boss'){
+    life.style.display='';
+    life.classList.toggle('boss', mode==='boss');
+    $('life-label').textContent = mode==='boss'?'老板血量':'尊严值';
+    $('life-fill').style.width='100%';
+    $('life-num').textContent = mode==='boss'?bossHp:100;
+  }else{ life.style.display='none'; }
+  startCtx=ac.currentTime+2.2;
+  source=ac.createBufferSource();
+  source.buffer=buffer;
+  source.playbackRate.value=rate;
+  source.loop = (mode==='endless');
+  gainNode=ac.createGain(); gainNode.gain.value=.9;
+  source.connect(gainNode); gainNode.connect(ac.destination);
+  source.start(startCtx);
+  state='playing';
+  spawnDm(MODE_NAME[mode]+' · 带薪榨汁开始！', true);
+}
+
+/* ---------- 判定 ---------- */
+function songPos(){ return (audioCtx.currentTime-startCtx)*rate; }
+function windows(){ return {perfect:.095*rate, good:.185*rate}; }
+function updateLife(){
+  if(mode==='endless'){
+    $('life-fill').style.width=Math.max(0,dignity)+'%';
+    $('life-num').textContent=Math.max(0,Math.round(dignity));
+  }else if(mode==='boss'){
+    $('life-fill').style.width=Math.max(0,bossHp/bossMax*100)+'%';
+    $('life-num').textContent=Math.max(0,Math.round(bossHp));
+  }
+}
+function hitLane(lane){
+  if(state!=='playing') return;
+  const pos=songPos(), w=windows();
+  let best=null, bestDt=1e9;
+  for(let i=noteIdx;i<chart.length;i++){
+    const n=chart[i];
+    if(n.t>pos+w.good) break;
+    if(n.judged||n.lane!==lane) continue;
+    const dt=Math.abs(n.t-pos);
+    if(dt<=w.good && dt<bestDt){ best=n; bestDt=dt; }
+  }
+  flashKey(lane);
+  if(!best){
+    showJudge(JUDGE_TXT.empty,'#9d9488');
+    effects.push({lane, t0:performance.now(), kind:'empty'});
+    if(mode==='endless'){ dignity-=2; updateLife(); if(dignity<=0){ finish(); } }
+    return;
+  }
+  best.judged=true;
+  const isP=bestDt<=w.perfect;
+  combo++; maxCombo=Math.max(maxCombo,combo);
+  if(isP){ perfect++; score+=300+Math.min(combo,50)*6; juice+=8; bonusMoney+=perSecond; }
+  else{ good++; score+=120+Math.min(combo,50)*3; juice+=4; bonusMoney+=perSecond*.5; }
+  if(best.boss){ score+=200; juice+=12; }
+  $('hud-combo-val').textContent=combo;
+  $('hud-score').textContent=score;
+  const cap = mode==='endless'?500:chart.length*8;
+  $('juice-fill').style.width=Math.min(100,juice/cap*100)+'%';
+  $('juice-ml').textContent=juice+' mL';
+  let txt = best.boss ? ('拒绝'+best.bossTxt+'!') : (isP?JUDGE_TXT.perfect[lane]:JUDGE_TXT.good[lane]);
+  if(!best.boss && best.side) txt=(best.side==='L'?'左':'右')+txt;
+  showJudge(txt, best.boss?'#C9A6FF':(isP?'#FFD95E':'#9BE8B4'));
+  effects.push({lane, t0:performance.now(), kind:isP?'perfect':'good'});
+  if(mode==='endless'){ dignity=Math.min(100,dignity+1); updateLife(); }
+  if(mode==='boss'){
+    const dmg = best.boss?(isP?80:50):(isP?25:12);
+    bossHp-=dmg; bossDamage+=dmg; updateLife();
+    if(bossHp<=0){ finish(); return; }
+  }
+  if(DM_HOT[combo] && combo!==lastHot){ lastHot=combo; spawnDm(DM_HOT[combo],true); }
+}
+function showJudge(text,color){
+  const j=$('judge');
+  j.textContent=text; j.style.color=color;
+  j.classList.remove('pop'); void j.offsetWidth; j.classList.add('pop');
+}
+function flashKey(lane){
+  const el=document.querySelector('.keycap[data-lane="'+lane+'"]');
+  if(!el) return;
+  el.classList.add('flash');
+  setTimeout(()=>el.classList.remove('flash'),120);
+}
+function spawnDm(text,hot){
+  const layer=$('danmaku');
+  if(layer.childElementCount>7) return;
+  const d=document.createElement('div');
+  d.className='dm'+(hot?' hot':'');
+  d.textContent=text;
+  d.style.top=(6+Math.random()*26)+'%';
+  d.style.animationDuration=(6+Math.random()*3)+'s';
+  layer.appendChild(d);
+  d.addEventListener('animationend',()=>d.remove());
+}
+
+/* ---------- 主循环 ---------- */
+function frame(){
+  requestAnimationFrame(frame);
+  if(state==='playing'){ update(); draw(); }
+  else if(state==='paused'){ draw(); }
+  else if(state==='loading'){ drawLoading(); }
+}
+function drawLoading(){
+  ctx2d.clearRect(0,0,CW,CH);
+  ctx2d.fillStyle='#171310'; ctx2d.fillRect(0,0,CW,CH);
+  const t=performance.now()/300;
+  ctx2d.fillStyle='#FFC53D';
+  ctx2d.font='700 34px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
+  ctx2d.textAlign='center';
+  ctx2d.fillText('正在腌制鼓点'+'.'.repeat(1+Math.floor(t)%3),CW/2,CH/2-10);
+  ctx2d.font='15px "Noto Sans SC",sans-serif';
+  ctx2d.fillStyle='rgba(255,246,227,.6)';
+  ctx2d.fillText('内置神曲离线合成中，马上开榨…',CW/2,CH/2+26);
+}
+function update(){
+  const pos=songPos(), w=windows();
+  if(mode==='endless'){
+    genEndlessAhead(pos);
+    approachTime=Math.max(0.9, 2.0-Math.floor(pos/20)*0.12);
+    survival=Math.max(0,audioCtx.currentTime-startCtx);
+  }
+  while(noteIdx<chart.length && chart[noteIdx].t<pos-w.good){
+    const n=chart[noteIdx];
+    if(!n.judged){
+      n.judged=true; miss++;
+      if(mode==='zen'){
+        showJudge('随缘~','#9BE8B4');
+      }else{
+        combo=0; $('hud-combo-val').textContent='0';
+        showJudge(n.boss?('被'+n.bossTxt+'击中!'):JUDGE_TXT.miss[n.lane],'#FF7A5C');
+        if(Math.random()<.3) spawnDm('漏夹! 老板在监控里偷笑',false);
+      }
+      if(mode==='endless'){ dignity-=12; updateLife(); }
+      if(mode==='boss'){ bossHp=Math.min(bossMax,bossHp+(n.boss?60:15)); updateLife(); }
+    }
+    noteIdx++;
+  }
+  const elapsed=Math.max(0,audioCtx.currentTime-startCtx);
+  $('hud-money').textContent='¥'+(elapsed*perSecond+bonusMoney).toFixed(2);
+  const now=performance.now();
+  if(now-lastDm>6500 && pos>0){ lastDm=now; spawnDm(DM_POOL[Math.floor(Math.random()*DM_POOL.length)],false); }
+  if(mode==='endless'){ if(dignity<=0) finish(); }
+  else if(pos>duration+.8) finish();
+}
+function draw(){
+  const pos=songPos();
+  const laneW=CW/5, hitY=CH-84;
+  const approach=approachTime, pps=(hitY-30)/approach;
+  ctx2d.clearRect(0,0,CW,CH);
+  // 背景
+  ctx2d.fillStyle='#171310'; ctx2d.fillRect(0,0,CW,CH);
+  ctx2d.strokeStyle='rgba(255,246,227,.07)'; ctx2d.lineWidth=1;
+  for(let i=1;i<5;i++){ ctx2d.beginPath(); ctx2d.moveTo(i*laneW,0); ctx2d.lineTo(i*laneW,CH); ctx2d.stroke(); }
+  // 进度条
+  const prog = mode==='endless' ? (pos%80)/80 : pos/duration;
+  ctx2d.fillStyle='rgba(255,246,227,.14)'; ctx2d.fillRect(0,0,CW,4);
+  ctx2d.fillStyle='#FFC53D'; ctx2d.fillRect(0,0,CW*Math.min(1,Math.max(0,prog)),4);
+  // 工位警戒线
+  ctx2d.save();
+  ctx2d.shadowColor='#E8402A'; ctx2d.shadowBlur=14;
+  ctx2d.strokeStyle='#E8402A'; ctx2d.lineWidth=4;
+  ctx2d.beginPath(); ctx2d.moveTo(0,hitY); ctx2d.lineTo(CW,hitY); ctx2d.stroke();
+  ctx2d.restore();
+  ctx2d.fillStyle='rgba(255,246,227,.4)';
+  ctx2d.font='11px "Noto Sans SC",sans-serif';
+  ctx2d.textAlign='right';
+  ctx2d.fillText('工位警戒线',CW-10,hitY+18);
+  // 接收器
+  for(let i=0;i<5;i++){
+    const cx=i*laneW+laneW/2, r=Math.min(laneW*.3,34);
+    ctx2d.beginPath(); ctx2d.arc(cx,hitY,r,0,Math.PI*2);
+    ctx2d.fillStyle='rgba(255,246,227,.06)'; ctx2d.fill();
+    ctx2d.lineWidth=3; ctx2d.strokeStyle=LANES[i].color; ctx2d.stroke();
+    ctx2d.fillStyle='rgba(255,246,227,.85)';
+    ctx2d.font='700 '+Math.round(r*.9)+'px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
+    ctx2d.textAlign='center'; ctx2d.textBaseline='middle';
+    ctx2d.fillText(LANES[i].zi,cx,hitY+1);
+    ctx2d.textBaseline='alphabetic';
+  }
+  // 音符
+  const w=windows();
+  for(let i=noteIdx;i<chart.length;i++){
+    const n=chart[i];
+    if(n.t>pos+approach+.3) break;
+    if(n.judged) continue;
+    const y=hitY-(n.t-pos)*pps;
+    if(y<-60||y>CH+60) continue;
+    const cx=n.lane*laneW+laneW/2;
+    const nw=laneW*.74, nh=n.boss?50:44, x=cx-nw/2;
+    const gold=n.lane===2 && !n.boss;
+    ctx2d.save();
+    if(n.boss){ ctx2d.shadowColor='#8A4FE8'; ctx2d.shadowBlur=18; }
+    else if(gold){ ctx2d.shadowColor='#F2A93B'; ctx2d.shadowBlur=16+6*Math.sin(performance.now()/120); }
+    roundRect(x,y-nh/2,nw,nh,10);
+    ctx2d.fillStyle=n.boss?'#2A1B33':LANES[n.lane].color; ctx2d.fill();
+    ctx2d.lineWidth=n.boss?3:2.5; ctx2d.strokeStyle=n.boss?'#C9A6FF':'#171310'; ctx2d.stroke();
+    ctx2d.restore();
+    ctx2d.fillStyle=n.boss?'#C9A6FF':'#fff';
+    ctx2d.font='700 '+(n.boss?24:21)+'px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
+    ctx2d.textAlign='center';
+    ctx2d.fillText(n.boss?n.bossZi:(gold?'提肛':LANES[n.lane].zi),cx+(n.side?8:0),y+7);
+    if(n.side){
+      ctx2d.font='900 12px "Noto Sans SC",sans-serif';
+      ctx2d.fillStyle='#171310';
+      const bx=cx-nw/2+13;
+      ctx2d.beginPath(); ctx2d.arc(bx,y,10,0,Math.PI*2);
+      ctx2d.fillStyle='#FFF6E3'; ctx2d.fill();
+      ctx2d.fillStyle='#171310';
+      ctx2d.fillText(n.side==='L'?'左':'右',bx,y+4);
+    }
+  }
+  // 命中特效
+  const now=performance.now();
+  effects=effects.filter(e=>now-e.t0<280);
+  for(const e of effects){
+    const k=(now-e.t0)/280, cx=e.lane*laneW+laneW/2;
+    ctx2d.beginPath();
+    ctx2d.arc(cx,hitY,Math.min(laneW*.3,34)+k*26,0,Math.PI*2);
+    ctx2d.strokeStyle=e.kind==='empty'?'rgba(157,148,136,'+(1-k)+')':
+      e.kind==='perfect'?'rgba(255,217,94,'+(1-k)+')':'rgba(155,232,180,'+(1-k)+')';
+    ctx2d.lineWidth=3; ctx2d.stroke();
+  }
+  // 连击
+  if(combo>=5){
+    ctx2d.fillStyle='rgba(255,197,61,.9)';
+    ctx2d.font='700 44px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
+    ctx2d.textAlign='center';
+    ctx2d.fillText(combo+' 连夹',CW/2,64);
+    ctx2d.font='13px "Noto Sans SC",sans-serif';
+    ctx2d.fillStyle='rgba(255,246,227,.5)';
+    ctx2d.fillText(mode==='endless'?('存活 '+survival.toFixed(0)+'s · 强度 Lv.'+(Math.floor(pos/20)+1)):'窝囊费持续到账中',CW/2,84);
+  }
+  // 倒计时
+  if(pos<0){
+    const n=Math.ceil(-pos/rate);
+    ctx2d.fillStyle='#FFC53D';
+    ctx2d.font='700 88px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
+    ctx2d.textAlign='center';
+    ctx2d.fillText(String(Math.min(n,3)),CW/2,CH/2);
+    ctx2d.font='16px "Noto Sans SC",sans-serif';
+    ctx2d.fillStyle='rgba(255,246,227,.7)';
+    ctx2d.fillText('调整坐姿，准备夹臀…',CW/2,CH/2+36);
+  }else if(pos<.6){
+    ctx2d.fillStyle='#FF5A3C';
+    ctx2d.font='700 76px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';
+    ctx2d.textAlign='center';
+    ctx2d.fillText('夹!',CW/2,CH/2);
+  }
+}
+function roundRect(x,y,w,h,r){
+  ctx2d.beginPath();
+  ctx2d.moveTo(x+r,y);
+  ctx2d.arcTo(x+w,y,x+w,y+h,r);
+  ctx2d.arcTo(x+w,y+h,x,y+h,r);
+  ctx2d.arcTo(x,y+h,x,y,r);
+  ctx2d.arcTo(x,y,x+w,y,r);
+  ctx2d.closePath();
+}
+requestAnimationFrame(frame);
+
+/* ---------- 结算 ---------- */
+function finish(){
+  if(state!=='playing') return;
+  state='result';
+  try{ source.stop(); }catch(e){}
+  const judged=perfect+good+miss;
+  const total = mode==='endless' ? judged : chart.length;
+  const acc = total?(perfect+good)/total:0;
+  const elapsed=Math.max(0,audioCtx.currentTime-startCtx);
+  const base=elapsed*perSecond, money=base+bonusMoney;
+  let g, extra='';
+  if(mode==='endless'){
+    const si = survival>=120?0: survival>=90?1: survival>=60?2: survival>=30?3:4;
+    const names=['摸鱼之神','带薪常青树','摸鱼熟练工','臀待提高','早退选手'];
+    g={g:'SABCD'[si], name:names[si], title:'摸鱼存活 '+survival.toFixed(0)+' 秒',
+       desc:'尊严耗尽，光荣下班。夹过的每一秒，都是问薪无愧的勋章。'};
+    extra='摸鱼存活 '+survival.toFixed(1)+' 秒 · 强度 Lv.'+(Math.floor(survival/20)+1);
+  }else if(mode==='boss'){
+    if(bossHp<=0){
+      g={g:'S', name:'榨干老板', title:'老板被榨干了！', desc:'画饼、开会、需求变更全被你夹了回去。老板已读不回，你问薪无愧。'};
+    }else{
+      const f=bossDamage/bossMax;
+      const gi = f>=.8?1: f>=.5?2: f>=.25?3:4;
+      g={g:'SABCD'[gi], name:['','带薪战神','摸鱼熟练工','臀待提高','老板赢了'][gi],
+         title:'老板还剩 '+Math.max(0,Math.round(bossHp/bossMax*100))+'% 血', desc:'差一点就榨干了，明天继续夹。'};
+    }
+    extra='对老板造成 '+bossDamage+' 点伤害'+(bossHp<=0?' · 胜利':'');
+  }else{
+    g=GRADES.find(x=>acc>=x.min)||GRADES[GRADES.length-1];
+    if(mode==='zen') extra='佛系复健 · 心平气和 · 漏夹不断连击';
+  }
+  $('r-grade').textContent=g.g;
+  $('r-gradename').textContent=g.name;
+  $('r-title').textContent=g.title;
+  $('r-desc').textContent=g.desc;
+  $('r-score').textContent=score;
+  $('r-combo').textContent=maxCombo;
+  $('r-acc').textContent=Math.round(acc*100)+'%';
+  $('r-pgm').textContent=perfect+'/'+good+'/'+miss;
+  $('r-money').textContent='¥'+money.toFixed(2);
+  $('r-bonus').textContent='¥'+bonusMoney.toFixed(2);
+  $('r-juice').textContent=juice+' mL 薪汁';
+  const tea=Math.floor(money/15);
+  $('r-convert').innerHTML='相当于 '+tea+' 杯奶茶 · 老板血亏 ¥'+money.toFixed(2)+'<br>每一滴都是问薪无愧的证明。';
+  $('r-quote').textContent=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  const ex=$('r-extra');
+  if(extra){ ex.style.display=''; ex.textContent=extra; }else{ ex.style.display='none'; }
+  const cap = mode==='endless'?500:total*8;
+  $('r-tankfill').style.height='0%';
+
+  /* 打工档案 + 成就 */
+  career.plays++;
+  career.totalJuice+=juice;
+  career.totalMoney+=money;
+  career.totalHits+=perfect+good;
+  career.bestCombo=Math.max(career.bestCombo,maxCombo);
+  career.bestAcc=Math.max(career.bestAcc,acc);
+  if(GRADE_RANK[g.g]<GRADE_RANK[career.bestGrade]) career.bestGrade=g.g;
+  if(mode==='endless') career.endlessBest=Math.max(career.endlessBest,survival);
+  if(mode==='boss'&&bossHp<=0) career.bossWins++;
+  const newly=[];
+  for(const a of ACHV){ if(!career.unlocked[a.id]&&a.test(career)){ career.unlocked[a.id]=Date.now(); newly.push(a);} }
+  saveCareer(); renderCareer();
+  const achvBox=$('r-achv');
+  achvBox.style.display='';
+  if(newly.length){
+    achvBox.innerHTML='<b>新成就达成：</b>'+newly.map(a=>a.name).join('、');
+    newly.forEach((a,i)=>setTimeout(()=>toastAchv(a),400+i*700));
+  }else{
+    achvBox.innerHTML='已解锁成就 <b>'+Object.keys(career.unlocked).length+'/'+ACHV.length+'</b> · 继续夹，继续解锁';
+  }
+  lastResult={mode,g,score,maxCombo,perfect,good,miss,juice,money,survival,bossDamage};
+
+  showScreen('result');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $('r-tankfill').style.height=Math.min(100,cap?juice/cap*100:0)+'%';
+  }));
+}
+function buildReport(){
+  if(!lastResult) return '';
+  const r=lastResult;
+  let line='模式：'+MODE_NAME[r.mode]+'\n评级：'+r.g.g+'「'+r.g.name+'」';
+  if(r.mode==='endless') line+='\n摸鱼存活：'+r.survival.toFixed(1)+' 秒';
+  if(r.mode==='boss') line+='\n对老板伤害：'+r.bossDamage;
+  return '【薪汁缸 · 带薪战报】\n'+line+
+    '\n薪汁分 '+r.score+' · 最高连击 '+r.maxCombo+
+    '\n完美'+r.perfect+' / 良好'+r.good+' / 漏夹'+r.miss+
+    '\n榨出薪汁 '+r.juice+' mL'+
+    '\n本次带薪收益 ¥'+r.money.toFixed(2)+'（老板血亏）'+
+    '\n问薪无愧，夹臀有理！今天你提肛了吗？';
+}
+function copyReport(){
+  const txt=buildReport(); if(!txt) return;
+  const done=()=>{ const b=$('btn-share'); const old=b.textContent; b.textContent='已复制!'; setTimeout(()=>b.textContent=old,1500); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done)); }
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){}
+  ta.remove();
+}
+
+/* ---------- 暂停 / 退出 ---------- */
+function pauseGame(){
+  if(state!=='playing') return;
+  state='paused';
+  audioCtx.suspend();
+  $('pause-overlay').classList.add('show');
+}
+function resumeGame(){
+  if(state!=='paused') return;
+  $('pause-overlay').classList.remove('show');
+  audioCtx.resume();
+  state='playing';
+}
+function quitGame(){
+  try{ source&&source.stop(); }catch(e){}
+  $('pause-overlay').classList.remove('show');
+  if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
+  state='home';
+  showScreen('home');
+}
+$('btn-pause').addEventListener('click',pauseGame);
+$('btn-resume').addEventListener('click',resumeGame);
+$('btn-quit').addEventListener('click',quitGame);
+$('btn-start').addEventListener('click',startGame);
+$('btn-again').addEventListener('click',startGame);
+$('btn-home').addEventListener('click',()=>{ state='home'; showScreen('home'); renderCareer(); });
+$('btn-share').addEventListener('click',copyReport);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&state==='playing') pauseGame(); });
+
+/* ---------- 输入 ---------- */
+const KEYMAP={KeyD:0,KeyF:1,Space:2,KeyJ:3,KeyK:4};
+document.addEventListener('keydown',ev=>{
+  if(ev.repeat) return;
+  if(ev.code==='Escape'){
+    if(state==='playing') pauseGame();
+    else if(state==='paused') resumeGame();
+    return;
+  }
+  if(state==='playing' && ev.code in KEYMAP){
+    ev.preventDefault();
+    hitLane(KEYMAP[ev.code]);
+  }
+});
+canvas.addEventListener('pointerdown',ev=>{
+  if(state!=='playing') return;
+  ev.preventDefault();
+  const rect=canvas.getBoundingClientRect();
+  const lane=Math.min(4,Math.max(0,Math.floor((ev.clientX-rect.left)/(rect.width/5))));
+  hitLane(lane);
+});
+document.querySelectorAll('.keycap').forEach(el=>{
+  el.addEventListener('pointerdown',ev=>{
+    ev.preventDefault();
+    hitLane(parseInt(el.dataset.lane,10));
+  });
+});
+
+/* ---------- 预渲染内置神曲（页面加载即后台合成，点开始时基本已就绪） ---------- */
+getBuiltin().catch(()=>{ builtinPromise=null; });
+
+/* ---------- 无头自测入口 ---------- */
+if(location.hash==='#autotest'){
+  setTimeout(()=>{ startGame(); },400);
+}
+</script>
+</body>
+</html>
